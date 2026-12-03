@@ -1,19 +1,19 @@
 # SaaS Dashboard
 
-Tableau de bord SaaS développé avec Laravel.
+Tableau de bord SaaS développé avec Laravel : gestion de clients, visualisation des abonnements et API REST sécurisée par token.
 
 ## Fonctionnalités
 
-- Authentification (inscription, connexion, réinitialisation du mot de passe)
-- Tableau de bord : [ce que tu y affiches, par exemple statistiques, graphiques]
-- Filtres : [sur quelles données]
-- API : [ce que renvoient tes routes, par exemple la liste des clients]
+- Authentification (inscription, connexion, réinitialisation du mot de passe, profil)
+- Tableau de bord avec graphique des abonnements (Chart.js)
+- [autres éléments du dashboard : statistiques, tableau des clients, filtres...]
+- API REST pour gérer les clients, protégée par un token Bearer
 
 ## Technologies
 
-- Laravel [version]
-- PHP [version]
-- Tailwind CSS, Vite
+- Laravel 13.45
+- PHP 8.3
+- Tailwind CSS, Vite, Chart.js
 - Base de données : [MySQL ou SQLite]
 
 ## Installation
@@ -25,11 +25,28 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --seed
 npm run dev
 php artisan serve
 ```
 
+Pense à renseigner la connexion à ta base de données dans le fichier `.env`.
+
+## Utilisation de l'API
+
+Créer un client (`POST /api/customers`) :
+
+```bash
+curl -i -X POST http://127.0.0.1:8000/api/customers \
+  -H "Accept: application/json" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer VOTRE_TOKEN" \
+  -d '{"name": "Test Client", "email": "test@exemple.com", "company": "Ma société"}'
+```
+
+Réponse en cas de succès : `201 Created`, avec le client créé en JSON.
+Si `name` ou `email` manque : `422 Unprocessable Content`, avec le détail des erreurs de validation.
+
 ## Captures d'écran
 
-[ajoute 1 ou 2 images du dashboard]
+À ajouter.
