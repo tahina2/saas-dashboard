@@ -5,8 +5,10 @@ Tableau de bord SaaS développé avec Laravel : gestion de clients, visualisatio
 ## Fonctionnalités
 
 - Authentification (inscription, connexion, réinitialisation du mot de passe, profil)
-- Tableau de bord avec graphique des abonnements (Chart.js)
-- [autres éléments du dashboard : statistiques, tableau des clients, filtres...]
+- Indicateurs clés : abonnés actifs, revenu mensuel, taux de résiliation
+- Filtres par plan et par période, avec bouton de réinitialisation
+- Graphique des nouveaux abonnements par mois (Chart.js)
+- Liste des derniers abonnements (client et plan : Gratuit, Pro, Business)
 - API REST pour gérer les clients, protégée par un token Bearer
 
 ## Technologies
