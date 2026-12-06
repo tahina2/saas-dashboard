@@ -13,10 +13,13 @@ Tableau de bord SaaS développé avec Laravel : gestion de clients, visualisatio
 
 - Laravel 13.45
 - PHP 8.3
+- MySQL
 - Tailwind CSS, Vite, Chart.js
-- Base de données : [MySQL ou SQLite]
 
 ## Installation
+
+1. Crée une base de données MySQL nommée `saas_dashboard` (avec Laragon : HeidiSQL ou phpMyAdmin).
+2. Lance les commandes suivantes :
 
 ```bash
 git clone https://github.com/tahina2/saas-dashboard.git
@@ -25,12 +28,26 @@ composer install
 npm install
 cp .env.example .env
 php artisan key:generate
+```
+
+3. Dans le fichier `.env`, règle la connexion à la base :
+
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=saas_dashboard
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+4. Crée les tables, remplis-les de données de démonstration et démarre le site :
+
+```bash
 php artisan migrate --seed
 npm run dev
 php artisan serve
 ```
-
-Pense à renseigner la connexion à ta base de données dans le fichier `.env`.
 
 ## Utilisation de l'API
 
@@ -44,8 +61,8 @@ curl -i -X POST http://127.0.0.1:8000/api/customers \
   -d '{"name": "Test Client", "email": "test@exemple.com", "company": "Ma société"}'
 ```
 
-Réponse en cas de succès : `201 Created`, avec le client créé en JSON.
-Si `name` ou `email` manque : `422 Unprocessable Content`, avec le détail des erreurs de validation.
+- Succès : `201 Created`, avec le client créé en JSON.
+- Si `name` ou `email` manque : `422 Unprocessable Content`, avec le détail des erreurs.
 
 ## Captures d'écran
 
