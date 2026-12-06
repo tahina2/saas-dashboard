@@ -52,9 +52,6 @@ public function store(Request $request)
         ->setStatusCode(201);
 
 }
-
-
-
 public function show(Customer $customer)
 
 {
@@ -62,8 +59,6 @@ public function show(Customer $customer)
     return new CustomerResource($customer);
 
 }
-
-
 
 public function update(Request $request, Customer $customer)
 
@@ -78,26 +73,16 @@ public function update(Request $request, Customer $customer)
         'company' => ['nullable', 'string', 'max:255'],
 
     ]);
-
-
-
     $customer->update($data);
 
-
-
     return new CustomerResource($customer);
-
 }
-
-
 
 public function destroy(Customer $customer)
 
 {
 
     $customer->delete();
-
-
 
     return response()->noContent();
 
